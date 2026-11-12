@@ -232,7 +232,8 @@ function slideshow_user_can_view_slide_files(?stdClass $slide, \context $context
  *
  * Only whitelisted columns are copied; the owning slideshow id is always taken from the course module.
  *
- * @param stdClass $fromform Form data with name, layout, hidetitle, and id when updating. Any hidden value is ignored.
+ * @param stdClass $fromform Form data with name, layout, hidetitle, optional showimagecredit, and id when
+ *     updating. Any hidden value is ignored.
  * @param int $slideshowid Owning slideshow instance id ($cm->instance).
  * @param bool $isnewslide True when creating a new slide.
  * @param int $sortorder Sort order for new slides only.
@@ -252,6 +253,10 @@ function slideshow_prepare_slide_save_record(
         $record->hidetitle = 0;
     } else {
         $record->hidetitle = empty($fromform->hidetitle) ? 0 : 1;
+    }
+    // Title only does not show the field, and a caller may not send it. Both keep the stored value.
+    if ($record->layout !== MOD_SLIDESHOW_LAYOUT_TITLEONLY && isset($fromform->showimagecredit)) {
+        $record->showimagecredit = empty($fromform->showimagecredit) ? 0 : 1;
     }
     // Visibility is never taken from the submitted form. It is only changed through the
     // set_slide_visibility service, which requires mod/slideshow:manageslides. New slides start
@@ -280,7 +285,7 @@ function slideshow_prepare_slide_save_record(
  * title, so its hide flag is forced to 0.
  *
  * @param int $slideshowid Owning instance id.
- * @param array $slidedata name, content, contentformat, layout, hidetitle, hidden.
+ * @param array $slidedata name, content, contentformat, layout, hidetitle, showimagecredit (default 1), hidden.
  * @param int $sortorder Position.
  * @return stdClass Row ready for insert_record().
  */
@@ -295,6 +300,7 @@ function slideshow_build_new_slide_record(int $slideshowid, array $slidedata, in
         'slideshow' => $slideshowid,
         'name' => clean_param((string) ($slidedata['name'] ?? ''), PARAM_TEXT),
         'hidetitle' => ($layout === MOD_SLIDESHOW_LAYOUT_TITLEONLY || empty($slidedata['hidetitle'])) ? 0 : 1,
+        'showimagecredit' => empty($slidedata['showimagecredit'] ?? 1) ? 0 : 1,
         'content' => slideshow_sanitize_slide_content((string) ($slidedata['content'] ?? ''), $format),
         'contentformat' => $format,
         'layout' => $layout,
@@ -364,6 +370,16 @@ function slideshow_layout_is_split(string $layout): bool {
  */
 function slideshow_layout_shows_image(string $layout): bool {
     return $layout === MOD_SLIDESHOW_LAYOUT_BACKGROUND || slideshow_layout_is_split($layout);
+}
+
+/**
+ * Whether the slide shows the credit of its featured image.
+ *
+ * @param stdClass $slide Slide row with optional showimagecredit. Shown when it is not set.
+ * @return bool
+ */
+function slideshow_slide_shows_image_credit(stdClass $slide): bool {
+    return !empty($slide->showimagecredit ?? 1);
 }
 
 /**
@@ -558,6 +574,9 @@ function slideshow_render_featured_image_editor(\context $context, \stored_file 
  * @param bool $hidden True when the slide is not the one shown first.
  * @param string $editorhtml Image-editor control. A background slide keeps it on the slide; a split layout places it on the image.
  * @param \context|null $context Module context used to format the title (filters, multilang).
+ * @param string $credithtml Formatted credit line for the featured image, shown under it; empty for none.
+ *     A slide that shows an image has the credit container, hidden while it is empty, so the image
+ *     editor can fill it without rebuilding the layout. A slide that hides its credit has none.
  * @return string
  */
 function slideshow_render_slide_html(
@@ -566,7 +585,8 @@ function slideshow_render_slide_html(
     ?string $imageurl,
     bool $hidden = false,
     string $editorhtml = '',
-    ?\context $context = null
+    ?\context $context = null,
+    string $credithtml = ''
 ): string {
     $layout = slideshow_normalize_layout($slide->layout ?? null);
     $hasimage = slideshow_layout_shows_image($layout) && $imageurl !== null && $imageurl !== '';
@@ -574,6 +594,19 @@ function slideshow_render_slide_html(
     $classes = 'slide no-overflow layout-' . $layout;
     if ($layout === MOD_SLIDESHOW_LAYOUT_BACKGROUND && $hasimage) {
         $classes .= ' has-image';
+    }
+    $credit = '';
+    if ($hasimage && slideshow_slide_shows_image_credit($slide)) {
+        $creditattrs = [
+            'aria-label' => get_string('imagecredit', 'slideshow'),
+            'role' => 'note',
+        ];
+        if ($credithtml === '') {
+            $creditattrs['hidden'] = 'hidden';
+        } else {
+            $classes .= ' has-image-credit';
+        }
+        $credit = html_writer::div($credithtml, 'slideshow-image-credit', $creditattrs);
     }
     if ($hidden) {
         $classes .= ' hidden';
@@ -599,6 +632,8 @@ function slideshow_render_slide_html(
                 $mediaattrs['aria-hidden'] = 'true';
             }
             $media = html_writer::div($editorinmedia ? $editorhtml : '', 'slide-media', $mediaattrs);
+            // The credit sits under the image, in the same column.
+            $media = html_writer::div($media . $credit, 'slide-media-column');
             $inner .= html_writer::div($media . $body, 'slide-split');
             if ($editorinmedia) {
                 $editorhtml = '';
@@ -613,7 +648,8 @@ function slideshow_render_slide_html(
             'style' => 'background-image:url("' . $imageurl . '")',
             'aria-hidden' => 'true',
         ]);
-        $inner = $backdrop . html_writer::div($inner, 'slide-layout');
+        // On a background image the credit is a bar along the bottom edge of the slide.
+        $inner = $backdrop . html_writer::div($inner, 'slide-layout') . $credit;
     } else {
         $inner = html_writer::div($inner, 'slide-layout');
     }
@@ -662,6 +698,7 @@ function slideshow_render_player_slide(stdClass $slide, \context $context, bool 
     $content = '';
     $imageurl = null;
     $editorhtml = '';
+    $credithtml = '';
     if ($layout !== MOD_SLIDESHOW_LAYOUT_TITLEONLY) {
         $content = file_rewrite_pluginfile_urls(
             (string) ($slide->content ?? ''),
@@ -689,9 +726,15 @@ function slideshow_render_player_slide(stdClass $slide, \context $context, bool 
                 $file->get_filename()
             )->out(false);
             $editorhtml = slideshow_render_featured_image_editor($context, $file);
+            if (slideshow_slide_shows_image_credit($slide)) {
+                $credit = \mod_slideshow\featured_image_credit::for_file($slide, $file);
+                $credithtml = $credit !== null
+                    ? format_text($credit, FORMAT_HTML, ['context' => $context])
+                    : \mod_slideshow\featured_image_credit::from_file_fields($file);
+            }
         }
     }
-    return slideshow_render_slide_html($slide, $content, $imageurl, $hidden, $editorhtml, $context);
+    return slideshow_render_slide_html($slide, $content, $imageurl, $hidden, $editorhtml, $context, $credithtml);
 }
 
 /**

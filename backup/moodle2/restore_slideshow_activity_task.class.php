@@ -51,7 +51,7 @@ class restore_slideshow_activity_task extends restore_activity_task {
     public static function define_decode_contents() {
         $contents = [];
         $contents[] = new restore_decode_content('slideshow', ['intro'], 'slideshow');
-        $contents[] = new restore_decode_content('slideshow_slide', ['content'], 'slideshow_slide');
+        $contents[] = new restore_decode_content('slideshow_slide', ['content', 'imagecredit'], 'slideshow_slide');
 
         return $contents;
     }

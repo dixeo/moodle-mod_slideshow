@@ -350,6 +350,20 @@ define([
     }
 
     /**
+     * Show-image-credit checkbox value from the modal form.
+     *
+     * @param {HTMLFormElement} form Modal form
+     * @returns {Number|null} Null when the form does not have the checkbox, which keeps the stored value
+     */
+    function showImageCreditValue(form) {
+        const box = form.querySelector('input[type="checkbox"][name="showimagecredit"]');
+        if (!box) {
+            return null;
+        }
+        return box.checked ? 1 : 0;
+    }
+
+    /**
      * Post the modal form and keep it open when the server rejects the values.
      *
      * @param {Object} modal Save/cancel modal
@@ -392,6 +406,7 @@ define([
                 dixeoitemid: dixeo ? dixeo.dixeoitemid : 0,
                 editorsessionid: dixeo ? dixeo.editorsessionid : 0,
                 hidetitle: hideTitleValue(form),
+                showimagecredit: showImageCreditValue(form),
             },
         }, {timeout: Network.TIMEOUT_ACTION_MS});
         request.then((payload) => {

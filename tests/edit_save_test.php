@@ -114,6 +114,29 @@ final class edit_save_test extends \advanced_testcase {
     }
 
     /**
+     * The image credit choice is stored, and kept when it is not sent or the layout is title only.
+     *
+     * @covers ::slideshow_prepare_slide_save_record
+     */
+    public function test_prepare_slide_save_record_stores_show_image_credit(): void {
+        global $CFG;
+
+        require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
+
+        $form = ['id' => 4, 'name' => 'Slide', 'layout' => MOD_SLIDESHOW_LAYOUT_CONTENTTOP];
+        $off = slideshow_prepare_slide_save_record((object) ($form + ['showimagecredit' => 0]), 3, false);
+        $this->assertSame(0, $off->showimagecredit);
+        $on = slideshow_prepare_slide_save_record((object) ($form + ['showimagecredit' => 1]), 3, false);
+        $this->assertSame(1, $on->showimagecredit);
+
+        $absent = slideshow_prepare_slide_save_record((object) $form, 3, false);
+        $this->assertObjectNotHasProperty('showimagecredit', $absent);
+        $form['layout'] = MOD_SLIDESHOW_LAYOUT_TITLEONLY;
+        $titleonly = slideshow_prepare_slide_save_record((object) ($form + ['showimagecredit' => 0]), 3, false);
+        $this->assertObjectNotHasProperty('showimagecredit', $titleonly);
+    }
+
+    /**
      * Unknown layout values are stored as background. Known values are kept.
      *
      * @covers ::slideshow_prepare_slide_save_record

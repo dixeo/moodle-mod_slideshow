@@ -87,6 +87,12 @@ class quick_edit_form extends \moodleform {
         );
         $mform->hideIf('image', 'layout', 'eq', MOD_SLIDESHOW_LAYOUT_TITLEONLY);
 
+        $mform->addElement('advcheckbox', 'showimagecredit', '', get_string('showimagecredit', 'slideshow'));
+        $mform->setType('showimagecredit', PARAM_BOOL);
+        $mform->setDefault('showimagecredit', 1);
+        $mform->addHelpButton('showimagecredit', 'showimagecredit', 'slideshow');
+        $mform->hideIf('showimagecredit', 'layout', 'eq', MOD_SLIDESHOW_LAYOUT_TITLEONLY);
+
         if (!empty($this->_customdata['moodleeditor'])) {
             $context = $this->_customdata['context'];
             $mform->addElement(

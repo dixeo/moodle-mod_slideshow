@@ -98,6 +98,13 @@ class restore_slideshow_activity_structure_step extends restore_activity_structu
             (int) ($data->sortorder ?? 0)
         );
         $record->timemodified = $this->apply_date_offset($data->timemodified ?? 0);
+        [$record->imagecredit, $record->imagecredithash] = \mod_slideshow\featured_image_credit::clean_fields(
+            $data->imagecredit ?? null,
+            $data->imagecredithash ?? null
+        );
+        if ($record->imagecredit === null) {
+            $record->imagecredithash = null;
+        }
 
         $newitemid = $DB->insert_record('slideshow_slide', $record);
         $this->set_mapping('slideshow_slide', $oldid, $newitemid, true);

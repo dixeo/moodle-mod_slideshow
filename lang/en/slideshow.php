@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'Fullscreen mode is not supported by your br
 $string['hide'] = 'Hide slide';
 $string['hidetitle'] = 'Hide title';
 $string['image'] = 'Image';
+$string['imagecredit'] = 'Image credit';
 $string['increase'] = 'Make text larger';
 $string['layout'] = 'Layout';
 $string['layout_background'] = 'Background image';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Reorder slide';
 $string['scantoenrol'] = 'Scan to enrol';
 $string['search:activity'] = 'Slideshow';
 $string['show'] = 'Show slide';
+$string['showimagecredit'] = 'Show image credit';
+$string['showimagecredit_help'] = 'Shows the credit of the image with the slide. This is the credit stored for an image found by search or, if there is none, the author and license of the image file when it has a Creative Commons or public domain license. To change the author and license, select the image in the file manager.
+
+Most open licenses require the author to be credited. If you hide the credit here, credit the author somewhere else.';
 $string['slide_saved'] = 'Slide saved';
 $string['slides'] = 'Slides';
 $string['slideshow:addinstance'] = 'Add a new slideshow resource';

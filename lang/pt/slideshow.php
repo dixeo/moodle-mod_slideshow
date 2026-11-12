@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'O seu navegador não suporta o modo de ecr�
 $string['hide'] = 'Ocultar diapositivo';
 $string['hidetitle'] = 'Ocultar o título';
 $string['image'] = 'Imagem';
+$string['imagecredit'] = 'Crédito da imagem';
 $string['increase'] = 'Aumentar texto';
 $string['layout'] = 'Disposição';
 $string['layout_background'] = 'Imagem de fundo';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Reordenar diapositivo';
 $string['scantoenrol'] = 'Digitalizar para inscrever';
 $string['search:activity'] = 'Apresentação de diapositivos';
 $string['show'] = 'Mostrar diapositivo';
+$string['showimagecredit'] = 'Mostrar o crédito da imagem';
+$string['showimagecredit_help'] = 'Mostra o crédito da imagem no diapositivo. É o crédito guardado de uma imagem encontrada por pesquisa ou, se não existir, o autor e a licença do ficheiro de imagem quando tem uma licença Creative Commons ou é de domínio público. Para alterar o autor e a licença, selecione a imagem no gestor de ficheiros.
+
+A maioria das licenças abertas exige a menção do autor. Se ocultar o crédito aqui, mencione o autor noutro local.';
 $string['slide_saved'] = 'Diapositivo guardado';
 $string['slides'] = 'Diapositivos';
 $string['slideshow:addinstance'] = 'Adicionar nova apresentação de diapositivos';

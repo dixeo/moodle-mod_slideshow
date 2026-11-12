@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'Le mode plein écran n\'est pas pris en cha
 $string['hide'] = 'Masquer la diapositive';
 $string['hidetitle'] = 'Masquer le titre';
 $string['image'] = 'Image';
+$string['imagecredit'] = 'Crédit de l’image';
 $string['increase'] = 'Augmenter la taille du texte';
 $string['layout'] = 'Mise en page';
 $string['layout_background'] = 'Image d\'arrière-plan';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Réorganiser la diapositive';
 $string['scantoenrol'] = 'Scanner pour s\'inscrire';
 $string['search:activity'] = 'Diaporama';
 $string['show'] = 'Afficher la diapositive';
+$string['showimagecredit'] = 'Afficher le crédit de l’image';
+$string['showimagecredit_help'] = 'Affiche le crédit de l’image sur la diapositive. Il s’agit du crédit enregistré pour une image trouvée par recherche ou, à défaut, de l’auteur et de la licence du fichier image s’il est sous licence Creative Commons ou dans le domaine public. Pour modifier l’auteur et la licence, sélectionnez l’image dans le gestionnaire de fichiers.
+
+La plupart des licences ouvertes exigent de citer l’auteur. Si vous masquez le crédit ici, citez l’auteur ailleurs.';
 $string['slide_saved'] = 'Diapositive enregistrée';
 $string['slides'] = 'Diapositives';
 $string['slideshow:addinstance'] = 'Ajouter une nouvelle ressource diaporama';

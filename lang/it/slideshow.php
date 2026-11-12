@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'La modalità schermo intero non è supporta
 $string['hide'] = 'Nascondi diapositiva';
 $string['hidetitle'] = 'Nascondi il titolo';
 $string['image'] = 'Immagine';
+$string['imagecredit'] = 'Crediti dell’immagine';
 $string['increase'] = 'Aumenta dimensione testo';
 $string['layout'] = 'Layout';
 $string['layout_background'] = 'Immagine di sfondo';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Riordina diapositiva';
 $string['scantoenrol'] = 'Scansiona per iscriversi';
 $string['search:activity'] = 'Presentazione';
 $string['show'] = 'Mostra diapositiva';
+$string['showimagecredit'] = 'Mostra i crediti dell’immagine';
+$string['showimagecredit_help'] = 'Mostra i crediti dell’immagine nella diapositiva. Sono i crediti salvati di un’immagine trovata tramite ricerca o, in loro assenza, l’autore e la licenza del file immagine se ha una licenza Creative Commons o è di pubblico dominio. Per modificare l’autore e la licenza, selezionare l’immagine nel gestore dei file.
+
+La maggior parte delle licenze aperte richiede di citare l’autore. Se si nascondono qui i crediti, citare l’autore altrove.';
 $string['slide_saved'] = 'Diapositiva salvata';
 $string['slides'] = 'Diapositive';
 $string['slideshow:addinstance'] = 'Aggiungi una nuova risorsa di presentazione';

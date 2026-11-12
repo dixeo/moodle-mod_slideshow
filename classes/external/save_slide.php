@@ -56,6 +56,13 @@ class save_slide extends external_api {
             'dixeoitemid' => new external_value(PARAM_INT, 'Dixeo editor draft item id', VALUE_DEFAULT, 0),
             'editorsessionid' => new external_value(PARAM_INT, 'Dixeo editor session id', VALUE_DEFAULT, 0),
             'hidetitle' => new external_value(PARAM_BOOL, 'Whether the slide title is hidden', VALUE_DEFAULT, false),
+            'showimagecredit' => new external_value(
+                PARAM_BOOL,
+                'Whether the image credit is shown, null to leave unchanged',
+                VALUE_DEFAULT,
+                null,
+                NULL_ALLOWED
+            ),
         ]);
     }
 
@@ -77,6 +84,7 @@ class save_slide extends external_api {
      * @param int $dixeoitemid Dixeo editor draft item id
      * @param int $editorsessionid Dixeo editor session id
      * @param bool $hidetitle Whether the slide title is hidden
+     * @param bool|null $showimagecredit Whether the image credit is shown, null to leave unchanged
      * @return array Rendered slide markup and field errors
      */
     public static function execute(
@@ -94,7 +102,8 @@ class save_slide extends external_api {
         int $dixeoformat = FORMAT_HTML,
         int $dixeoitemid = 0,
         int $editorsessionid = 0,
-        bool $hidetitle = false
+        bool $hidetitle = false,
+        ?bool $showimagecredit = null
     ): array {
         global $CFG;
         require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
@@ -115,6 +124,7 @@ class save_slide extends external_api {
             'dixeoitemid' => $dixeoitemid,
             'editorsessionid' => $editorsessionid,
             'hidetitle' => $hidetitle,
+            'showimagecredit' => $showimagecredit,
         ]);
         [$slide, $context] = self::require_edit_slide($params['cmid'], $params['slideid']);
         if (!empty($params['usedixeo']) && slideshow_quick_edit_uses_moodle_editor($context)) {
@@ -127,6 +137,9 @@ class save_slide extends external_api {
             'layout' => $params['layout'],
             'image' => $params['image'],
         ];
+        if ($params['showimagecredit'] !== null) {
+            $savedata->showimagecredit = empty($params['showimagecredit']) ? 0 : 1;
+        }
         if (!empty($params['hascontent'])) {
             $savedata->content_editor = [
                 'text' => (string) $params['content'],

@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'Su navegador no admite el modo de pantalla 
 $string['hide'] = 'Ocultar diapositiva';
 $string['hidetitle'] = 'Ocultar el título';
 $string['image'] = 'Imagen';
+$string['imagecredit'] = 'Crédito de la imagen';
 $string['increase'] = 'Hacer el texto más grande';
 $string['layout'] = 'Diseño';
 $string['layout_background'] = 'Imagen de fondo';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Reordenar diapositiva';
 $string['scantoenrol'] = 'Escanear para inscribirse';
 $string['search:activity'] = 'Presentación de diapositivas';
 $string['show'] = 'Mostrar diapositiva';
+$string['showimagecredit'] = 'Mostrar el crédito de la imagen';
+$string['showimagecredit_help'] = 'Muestra el crédito de la imagen en la diapositiva. Es el crédito guardado de una imagen encontrada mediante búsqueda o, si no lo hay, el autor y la licencia del archivo de imagen cuando tiene una licencia Creative Commons o es de dominio público. Para cambiar el autor y la licencia, seleccione la imagen en el gestor de archivos.
+
+La mayoría de las licencias abiertas exigen citar al autor. Si oculta el crédito aquí, cite al autor en otro lugar.';
 $string['slide_saved'] = 'Diapositiva guardada';
 $string['slides'] = 'Diapositivas';
 $string['slideshow:addinstance'] = 'Agregar nueva presentación de diapositivas';

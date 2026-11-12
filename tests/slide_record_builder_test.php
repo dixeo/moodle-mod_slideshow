@@ -58,9 +58,13 @@ final class slide_record_builder_test extends \advanced_testcase {
         $this->assertSame(3, $record->sortorder);
         $this->assertGreaterThan(0, $record->timemodified);
         $this->assertSame(
-            ['slideshow', 'name', 'hidetitle', 'content', 'contentformat', 'layout', 'hidden', 'sortorder', 'timemodified'],
+            [
+                'slideshow', 'name', 'hidetitle', 'showimagecredit', 'content', 'contentformat', 'layout', 'hidden',
+                'sortorder', 'timemodified',
+            ],
             array_keys((array) $record)
         );
+        $this->assertSame(1, $record->showimagecredit);
     }
 
     /**

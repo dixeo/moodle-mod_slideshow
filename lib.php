@@ -954,6 +954,7 @@ function mod_slideshow_output_fragment_quickedit(array $args): string {
         'hidetitle' => empty($slide->hidetitle) ? 0 : 1,
         'layout' => slideshow_normalize_layout($slide->layout ?? null),
         'image' => $draftid,
+        'showimagecredit' => empty($slide->showimagecredit) ? 0 : 1,
     ];
     if (slideshow_quick_edit_uses_moodle_editor($context)) {
         $prepared = file_prepare_standard_editor(

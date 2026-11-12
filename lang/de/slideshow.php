@@ -46,6 +46,7 @@ $string['fullscreennotsupported'] = 'Der Vollbildmodus wird von Ihrem Browser ni
 $string['hide'] = 'Folie ausblenden';
 $string['hidetitle'] = 'Titel ausblenden';
 $string['image'] = 'Bild';
+$string['imagecredit'] = 'Bildnachweis';
 $string['increase'] = 'Text vergrößern';
 $string['layout'] = 'Layout';
 $string['layout_background'] = 'Hintergrundbild';
@@ -81,6 +82,10 @@ $string['reorder'] = 'Folie neu anordnen';
 $string['scantoenrol'] = 'Zum Einschreiben scannen';
 $string['search:activity'] = 'Slideshow';
 $string['show'] = 'Folie anzeigen';
+$string['showimagecredit'] = 'Bildnachweis anzeigen';
+$string['showimagecredit_help'] = 'Zeigt den Bildnachweis auf der Folie an. Das ist der gespeicherte Nachweis eines über die Suche gefundenen Bildes oder, falls keiner vorhanden ist, Autor/in und Lizenz der Bilddatei, sofern sie unter einer Creative-Commons-Lizenz steht oder gemeinfrei ist. Um Autor/in und Lizenz zu ändern, wählen Sie das Bild in der Dateiverwaltung aus.
+
+Die meisten offenen Lizenzen verlangen die Nennung der Autorin oder des Autors. Wenn Sie den Nachweis hier ausblenden, geben Sie ihn an anderer Stelle an.';
 $string['slide_saved'] = 'Folie gespeichert';
 $string['slides'] = 'Folien';
 $string['slideshow:addinstance'] = 'Neue Slideshow-Ressource hinzufügen';

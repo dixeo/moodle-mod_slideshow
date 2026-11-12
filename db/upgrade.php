@@ -154,5 +154,33 @@ function xmldb_slideshow_upgrade($oldversion) {
         upgrade_mod_savepoint(true, 2026103000, 'slideshow');
     }
 
+    if ($oldversion < 2026111900) {
+        // Credit line shown under the featured image, with the hash of the file it credits.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('slideshow_slide');
+        $field = new xmldb_field('imagecredit', XMLDB_TYPE_TEXT, null, null, null, null, null, 'timemodified');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $field = new xmldb_field('imagecredithash', XMLDB_TYPE_CHAR, '40', null, null, null, null, 'imagecredit');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_mod_savepoint(true, 2026111900, 'slideshow');
+    }
+
+    if ($oldversion < 2026113000) {
+        // Whether the credit of the featured image is shown.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('slideshow_slide');
+        $field = new xmldb_field('showimagecredit', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '1', 'hidetitle');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_mod_savepoint(true, 2026113000, 'slideshow');
+    }
+
     return true;
 }

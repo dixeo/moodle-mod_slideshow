@@ -304,6 +304,60 @@ body.path-mod-slideshow .slideshow-container .slide-media {
     border-radius: 0.25rem;
 }
 
+body.path-mod-slideshow .slideshow-container .slide-media-column {
+    display: flex;
+    flex: 1 1 50%;
+    flex-direction: column;
+    min-width: 0;
+}
+
+body.path-mod-slideshow .slideshow-container .slide-media-column .slide-media {
+    flex: 1 1 auto;
+}
+
+body.path-mod-slideshow .slideshow-container .slideshow-image-credit {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: #495057;
+}
+
+body.path-mod-slideshow .slideshow-container .slideshow-image-credit a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+body.path-mod-slideshow .slideshow-container .slideshow-image-credit .dixeo-image-credit {
+    display: inline;
+}
+
+/* On a background image, the credit is a dark bar along the bottom edge (white on 80% black). */
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+/* The caption sets its own muted colour, so the bar sets white on it and on its links in every state. */
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit .dixeo-image-credit,
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit a,
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit a:visited,
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit a:hover {
+    color: #fff;
+}
+
+body.path-mod-slideshow .slideshow-container .layout-background > .slideshow-image-credit a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
 body.path-mod-slideshow .slideshow-container .watermark {
     position: relative;
     z-index: 4;
