@@ -33,16 +33,18 @@ define(['core/fragment', 'core/templates', 'mod_slideshow/network'], function(Fr
     /**
      * Load a fragment as a native promise resolving to {html, js}.
      *
+     * A lost connection rejects with a tagged connection error, so retryRead() resends the read.
+     *
      * @param {string} name Fragment callback name.
      * @param {Number} contextid Context id.
      * @param {Object} params Fragment parameters.
      * @returns {Promise<{html: string, js: string}>}
      */
-    const loadFragment = (name, contextid, params) => new Promise((resolve, reject) => {
+    const loadFragment = (name, contextid, params) => Network.settle(new Promise((resolve, reject) => {
         Fragment.loadFragment('mod_slideshow', name, contextid, params)
             .done((html, js) => resolve({html: html, js: js}))
             .fail(reject);
-    });
+    }));
 
 
     /** @var {string} Layout that shows only the title. */
