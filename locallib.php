@@ -156,7 +156,7 @@ function slideshow_use_dixeo_editor(context $context): bool {
  * Whether the player modal edits slide HTML with the Moodle editor.
  *
  * The Dixeo editor replaces that field when it is installed, enabled for this
- * module, and the user is allowed to use it.
+ * module, TinyMCE (which it needs) is enabled, and the user is allowed to use it.
  *
  * @param context $context Module context.
  * @return bool
@@ -166,6 +166,10 @@ function slideshow_quick_edit_uses_moodle_editor(context $context): bool {
         return true;
     }
     if (!class_exists(\local_dixeo_editor\local\editor_capability::class)) {
+        return true;
+    }
+    $tinyeditor = \local_dixeo_editor\local\tiny_editor::class;
+    if (class_exists($tinyeditor) && !$tinyeditor::is_available()) {
         return true;
     }
     return !\local_dixeo_editor\local\editor_capability::can_edit_module($context);

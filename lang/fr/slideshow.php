@@ -21,6 +21,7 @@
  * @copyright  2024 Dixeo
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['addnew'] = 'Ajouter une nouvelle diapositive';
 $string['addnewslide'] = 'Nouvelle diapositive';
 $string['confirm'] = 'Supprimer';
