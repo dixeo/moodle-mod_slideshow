@@ -625,11 +625,36 @@ function slideshow_render_slide_html(
 }
 
 /**
+ * Slide id the player shows for a requested slide.
+ *
+ * $slides is the set already loaded for this player: visible slides, in display
+ * order. The request is a slideshow_slide id. Any other id opens the first slide.
+ *
+ * @param stdClass[] $slides Visible slides in display order.
+ * @param int $requestedid slideshow_slide id from the slide parameter, or 0.
+ * @return int Slide id to show, or 0 when $slides is empty.
+ */
+function slideshow_player_requested_slide_id(array $slides, int $requestedid): int {
+    if (!$slides) {
+        return 0;
+    }
+    if ($requestedid > 0) {
+        foreach ($slides as $slide) {
+            if ((int) $slide->id === $requestedid) {
+                return $requestedid;
+            }
+        }
+    }
+    $first = reset($slides);
+    return (int) $first->id;
+}
+
+/**
  * Player markup for one slide, including formatted body text and the slide image.
  *
  * @param stdClass $slide Slide row.
  * @param \context $context Module context.
- * @param bool $hidden True when this slide is not the one shown first.
+ * @param bool $hidden True when this slide is not the one shown.
  * @return string
  */
 function slideshow_render_player_slide(stdClass $slide, \context $context, bool $hidden = false): string {

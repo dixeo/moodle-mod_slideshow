@@ -49,6 +49,7 @@ $context = context_module::instance($cm->id);
 require_capability('mod/slideshow:viewslides', $context);
 // The list (including hidden slides) is readable with viewslides; every change needs manageslides.
 $canmanage = has_capability('mod/slideshow:manageslides', $context);
+$canview = has_capability('mod/slideshow:view', $context);
 
 $PAGE->set_url('/mod/slideshow/slides.php', ['id' => $cm->id]);
 
@@ -72,6 +73,8 @@ $slides = $DB->get_records('slideshow_slide', ['slideshow' => $cm->instance], 's
 $data = new stdClass();
 $data->cmid = $cm->id;
 $data->canmanage = $canmanage;
+$data->canview = $canview;
+$data->showactions = $canmanage || $canview;
 $data->slides = [];
 $displayindex = 1;
 foreach ($slides as $slide) {
@@ -83,6 +86,7 @@ foreach ($slides as $slide) {
         'index' => $displayindex,
         'hidden' => $slide->hidden,
         'preview' => slideshow_get_slide_list_preview_html($slide, $context),
+        'viewurl' => (new moodle_url('/mod/slideshow/view.php', ['id' => $cm->id, 'slide' => $slide->id]))->out(false),
     ];
     $displayindex++;
 }

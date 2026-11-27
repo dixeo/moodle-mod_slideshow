@@ -69,7 +69,14 @@ define([
 
                 let slides = container.querySelectorAll(Selectors.slides);
                 let total = slides.length;
+                // The server marks every slide except the requested one as hidden.
                 let current = 0;
+                for (let i = 0; i < total; i++) {
+                    if (!slides[i].classList.contains('hidden')) {
+                        current = i;
+                        break;
+                    }
+                }
 
                 // Navigation buttons
                 let prev = container.querySelector(Selectors.prev);
@@ -175,6 +182,26 @@ define([
                 }
 
                 /**
+                 * Put the open slide in the address so a reload stays on it.
+                 */
+                function rememberSlide() {
+                    let slide = slides[current];
+                    if (!slide) {
+                        return;
+                    }
+                    let id = slide.getAttribute('data-slideid');
+                    if (!id || id === '0') {
+                        return;
+                    }
+                    let nexturl = new URL(window.location.href);
+                    if (nexturl.searchParams.get('slide') === id) {
+                        return;
+                    }
+                    nexturl.searchParams.set('slide', id);
+                    window.history.replaceState(null, '', nexturl.href);
+                }
+
+                /**
                  * Show the previous slide.
                  */
                 function prevSlide() {
@@ -184,6 +211,7 @@ define([
                         current--;
                         updateCurrentSlide();
                         ensureSlideSize(slides[current]);
+                        rememberSlide();
                     }
                 }
 
@@ -197,6 +225,7 @@ define([
                         current++;
                         updateCurrentSlide();
                         ensureSlideSize(slides[current]);
+                        rememberSlide();
                     }
                 }
 
@@ -483,7 +512,7 @@ define([
                     }
                 });
 
-                // Cog (only in the DOM for users with mod/slideshow:viewslides).
+                // Edit the slide that is open.
                 if (editslide && options.contextid) {
                     editslide.addEventListener('click', () => {
                         require(['mod_slideshow/quickedit'], (Quickedit) => {
@@ -502,7 +531,12 @@ define([
                     updateSlideDimensions();
                 }, true);
 
-                // Set initial slide dimensions and counter, then fit the first slide.
+                // A slide parameter that does not match the open slide is rewritten to that slide.
+                if (new URL(window.location.href).searchParams.has('slide')) {
+                    rememberSlide();
+                }
+
+                // Set initial slide dimensions and counter, then fit the open slide.
                 updateSlideDimensions();
                 updateCurrentSlide();
                 ensureSlideSize(slides[current]);

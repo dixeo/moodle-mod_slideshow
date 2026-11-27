@@ -31,11 +31,15 @@
     Context variables required for this template:
     * slides
     * canmanage (show the edit, delete and visibility controls)
+    * canview (show the link that opens this slide in the player)
+    * showactions (canmanage or canview)
 
     Example context (json):
     {
         "cmid": 1,
         "canmanage": true,
+        "canview": true,
+        "showactions": true,
         "slides": [
             {
                 "sortorder": 1,
@@ -43,7 +47,8 @@
                 "index": "1",
                 "name": "Introduction",
                 "hidden": false,
-                "preview": "<div class=\"slide-list-thumb\"></div>"
+                "preview": "<div class=\"slide-list-thumb\"></div>",
+                "viewurl": "https://example.com/mod/slideshow/view.php?id=1&slide=10"
             }
         ]
     }
@@ -56,8 +61,14 @@
                 <div class="handle instant">{{index}}</div>
                 {{{preview}}}
                 <div class="name">{{name}}</div>
-                {{#canmanage}}
+                {{#showactions}}
                 <div class="actions">
+                    {{#canview}}
+                    <a href="{{viewurl}}" class="viewslide btn btn-default{{#hidden}} hidden{{/hidden}}" title="{{#str}}viewslide, slideshow{{/str}}" aria-label="{{#str}}viewslide, slideshow{{/str}}">
+                        {{#pix}} t/go, core {{/pix}}
+                    </a>
+                    {{/canview}}
+                    {{#canmanage}}
                     <button title="{{#str}}delete, slideshow{{/str}}" class="delete btn btn-default">
                         {{#pix}} i/trash, core {{/pix}}
                     </button>
@@ -70,8 +81,9 @@
                     <button title="{{#str}}edit, slideshow{{/str}}" class="edit btn btn-default">
                         {{#pix}} i/manual_item, core {{/pix}}
                     </button>
+                    {{/canmanage}}
                 </div>
-                {{/canmanage}}
+                {{/showactions}}
             </li>
         {{/slides}}
     </ul>

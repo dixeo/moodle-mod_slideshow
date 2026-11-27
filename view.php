@@ -30,6 +30,8 @@ require_once($CFG->libdir . '/completionlib.php');
 $id      = optional_param('id', 0, PARAM_INT); // Course module id.
 $p       = optional_param('p', 0, PARAM_INT);  // Slideshow instance id.
 $inpopup = optional_param('inpopup', 0, PARAM_BOOL);
+// Slideshow_slide id to open. An unknown or hidden id stays on the first visible slide.
+$requestedslide = optional_param('slide', 0, PARAM_INT);
 
 if ($p) {
     if (!$slideshow = $DB->get_record('slideshow', ['id' => $p])) {
@@ -60,6 +62,10 @@ $PAGE->set_heading($course->fullname);
 $PAGE->set_activity_record($slideshow);
 
 $slides = $DB->get_records('slideshow_slide', ['slideshow' => $cm->instance, 'hidden' => 0], 'sortorder');
+$showslideid = slideshow_player_requested_slide_id($slides, $requestedslide);
+if ($requestedslide > 0 && $showslideid === $requestedslide) {
+    $PAGE->set_url('/mod/slideshow/view.php', ['id' => $cm->id, 'slide' => $showslideid]);
+}
 
 if ($slides) {
     $jsparams = ['cmid' => $cm->id];
@@ -78,13 +84,19 @@ if ($slides) {
 }
 
 $slidedata = [];
-$firstslide = true;
+$currentposition = 1;
+$position = 1;
 foreach ($slides as $slide) {
+    $iscurrent = (int) $slide->id === $showslideid;
+    if ($iscurrent) {
+        $currentposition = $position;
+    }
     $slidedata[] = [
-        'html' => slideshow_render_player_slide($slide, $context, !$firstslide),
+        'html' => slideshow_render_player_slide($slide, $context, !$iscurrent),
     ];
-    $firstslide = false;
+    $position++;
 }
+$slidecount = count($slides);
 
 $caneditslides = has_capability('mod/slideshow:manageslides', $context);
 
@@ -93,8 +105,10 @@ echo $OUTPUT->render_from_template('mod_slideshow/player', [
     'cmid' => $cm->id,
     'hasslides' => !empty($slides),
     'slides' => $slidedata,
-    'slidecount' => count($slides),
-    'singleslide' => count($slides) === 1,
+    'slidecount' => $slidecount,
+    'currentposition' => $currentposition,
+    'onfirst' => $currentposition === 1,
+    'onlast' => $currentposition === $slidecount,
     'watermarkurl' => $OUTPUT->image_url('dixeo', 'slideshow')->out(false),
     'caneditslides' => $caneditslides,
     'showqr' => class_exists('\local_sharecourse\sharecourse_helper'),

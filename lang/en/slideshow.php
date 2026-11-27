@@ -91,4 +91,5 @@ $string['slideslistnotitle'] = 'Untitled slide';
 $string['slidetitle'] = 'Title';
 $string['start'] = 'Start slideshow';
 $string['textsize'] = 'Text size';
+$string['viewslide'] = 'View this slide';
 $string['watermark'] = 'Powered by Dixeo';

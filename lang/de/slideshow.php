@@ -91,4 +91,5 @@ $string['slideslistnotitle'] = 'Unbenannte Folie';
 $string['slidetitle'] = 'Titel';
 $string['start'] = 'Slideshow starten';
 $string['textsize'] = 'Textgröße';
+$string['viewslide'] = 'Diese Folie anzeigen';
 $string['watermark'] = 'Powered by Dixeo';

@@ -233,12 +233,19 @@ define([
                     let hide = slide.querySelector('.actions .hide');
                     let show = slide.querySelector('.actions .show');
 
+                    let viewlink = slide.querySelector('.actions .viewslide');
                     if (response.action === 'show') {
                         hide.classList.remove('hidden');
                         show.classList.add('hidden');
+                        if (viewlink) {
+                            viewlink.classList.remove('hidden');
+                        }
                     } else {
                         hide.classList.add('hidden');
                         show.classList.remove('hidden');
+                        if (viewlink) {
+                            viewlink.classList.add('hidden');
+                        }
                     }
                     return;
                 }).catch(function(failure) {

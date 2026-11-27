@@ -91,4 +91,5 @@ $string['slideslistnotitle'] = 'Diapositiva senza titolo';
 $string['slidetitle'] = 'Titolo';
 $string['start'] = 'Avvia presentazione';
 $string['textsize'] = 'Dimensione del testo';
+$string['viewslide'] = 'Visualizza questa diapositiva';
 $string['watermark'] = 'Powered by Dixeo';
