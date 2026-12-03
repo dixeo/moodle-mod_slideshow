@@ -350,6 +350,71 @@ final class quick_edit_test extends \advanced_testcase {
     }
 
     /**
+     * A Dixeo save is refused for an editor session of another user, in this course or another one.
+     *
+     * @covers ::slideshow_save_quick_edit
+     * @covers ::slideshow_save_dixeo_slide_content
+     */
+    public function test_dixeo_save_refuses_another_users_editor_session(): void {
+        global $CFG, $DB;
+
+        $editor = \core_plugin_manager::instance()->get_plugin_info('local_dixeo_editor');
+        if (!$editor || (int) $editor->versiondisk < 2026120300) {
+            $this->markTestSkipped('local_dixeo_editor 2026120300 or later is required for this test.');
+        }
+        if (!class_exists(\local_dixeo\external\service_factory::class)) {
+            $this->markTestSkipped('local_dixeo is required for this test.');
+        }
+
+        require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
+        $repository = \local_dixeo_editor\local\editor_session_repository::class;
+
+        [$slide, $context, $course] = $this->create_slide('<p>Old</p>');
+        $cmid = (int) $context->instanceid;
+        $teacherb = $this->getDataGenerator()->create_and_enrol($course, 'editingteacher');
+        $sessionb = (int) $repository::get_or_create_active($cmid, (int) $slide->id, (int) $teacherb->id)->id;
+
+        [$otherslide, $othercontext, $othercourse] = $this->create_slide('<p>Other</p>');
+        $teacherc = $this->getDataGenerator()->create_and_enrol($othercourse, 'editingteacher');
+        $sessionc = (int) $repository::get_or_create_active(
+            (int) $othercontext->instanceid,
+            (int) $otherslide->id,
+            (int) $teacherc->id
+        )->id;
+
+        $this->setAdminUser();
+
+        foreach ([$sessionb, $sessionc] as $sessionid) {
+            try {
+                slideshow_save_quick_edit($slide, $context, $this->dixeo_save_data($sessionid));
+                $this->fail('Expected a nopermissions exception.');
+            } catch (\moodle_exception $e) {
+                $this->assertSame('nopermissions', $e->errorcode);
+            }
+
+            $unchanged = $this->reload_slide((int) $slide->id);
+            $this->assertSame('Test slide', $unchanged->name);
+            $this->assertSame('<p>Old</p>', $unchanged->content);
+            $this->assertSame(
+                $repository::STATUS_ACTIVE,
+                $DB->get_field($repository::TABLE, 'status', ['id' => $sessionid], MUST_EXIST)
+            );
+        }
+
+        $ownsession = (int) $repository::get_or_create_active($cmid, (int) $slide->id, (int) get_admin()->id)->id;
+        $result = slideshow_save_quick_edit($slide, $context, $this->dixeo_save_data($ownsession));
+
+        $updated = $this->reload_slide((int) $slide->id);
+        $this->assertSame([], $result['errors']);
+        $this->assertSame('Saved from Dixeo', $updated->name);
+        $this->assertStringContainsString('From Dixeo', $updated->content);
+        $this->assertSame(
+            $repository::STATUS_SAVED,
+            $DB->get_field($repository::TABLE, 'status', ['id' => $ownsession], MUST_EXIST)
+        );
+    }
+
+    /**
      * The required-field note can be moved out of the form to follow the Dixeo editor.
      *
      * @covers ::slideshow_extract_required_note
@@ -438,6 +503,25 @@ final class quick_edit_test extends \advanced_testcase {
         ]);
         $slide = $this->reload_slide($slideid);
         return [$slide, $context, $course];
+    }
+
+    /**
+     * Player modal data for a Dixeo editor save.
+     *
+     * @param int $sessionid Editor session id sent by the modal.
+     * @return \stdClass
+     */
+    private function dixeo_save_data(int $sessionid): \stdClass {
+        return (object) [
+            'name' => 'Saved from Dixeo',
+            'layout' => MOD_SLIDESHOW_LAYOUT_BACKGROUND,
+            'image' => 0,
+            'dixeo' => true,
+            'dixeo_text' => '<p>From Dixeo</p>',
+            'dixeo_format' => FORMAT_HTML,
+            'dixeo_itemid' => 0,
+            'editorsessionid' => $sessionid,
+        ];
     }
 
     /**
