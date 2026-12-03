@@ -458,8 +458,9 @@ function slideshow_get_slide_image_file(\context $context, int $slideid): ?\stor
  * Whether the current user may edit this module's featured images.
  *
  * The control is shown only when the image-editor filter is installed and active,
- * Dixeo is on for the course, and the user has the filter edit capability. The
- * editor webservice rejects anyone else.
+ * Dixeo is on for the course, and the user has mod/slideshow:manageslides in the
+ * module and the filter edit capability in the course. The editor webservice
+ * rejects anyone else.
  *
  * @param \context $context Module context.
  * @return bool
@@ -479,6 +480,9 @@ function slideshow_featured_image_editor_allowed(\context $context): bool {
         return false;
     }
     if (!\local_dixeo\external\service_factory::get_settings_config()->enabled_for($coursecontext)) {
+        return false;
+    }
+    if (!has_capability('mod/slideshow:manageslides', $context)) {
         return false;
     }
     return has_capability('filter/dixeo_imageeditor:edit', $coursecontext);

@@ -411,6 +411,14 @@ final class slide_layout_render_test extends \advanced_testcase {
         $denied = slideshow_render_player_slide($slide, $context, false);
         $this->assertStringNotContainsString('data-dixeo-imageeditor', $denied);
 
+        $teacher = $this->getDataGenerator()->create_and_enrol($course, 'editingteacher');
+        $this->setUser($teacher);
+        $this->assertStringContainsString('data-dixeo-imageeditor', slideshow_render_player_slide($slide, $context, false));
+        $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'editingteacher'], MUST_EXIST);
+        assign_capability('mod/slideshow:manageslides', CAP_PROHIBIT, $roleid, $context->id, true);
+        $locked = slideshow_render_player_slide($slide, $context, false);
+        $this->assertStringNotContainsString('data-dixeo-imageeditor', $locked);
+
         $this->setAdminUser();
         $file = slideshow_get_slide_image_file($context, (int) $slide->id);
         $location = \local_dixeo\service\image\content\location::from_stored_file($file);
