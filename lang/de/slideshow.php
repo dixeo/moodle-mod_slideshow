@@ -34,6 +34,7 @@ $string['delete'] = 'Folie löschen';
 $string['deleteconfirm'] = 'Möchten Sie diese Folie wirklich löschen?';
 $string['edit'] = 'Folie bearbeiten';
 $string['error_connection'] = 'Die Verbindung zum Server wurde unterbrochen. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.';
+$string['error_unexpected'] = 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie Ihren Administrator.';
 $string['errorcontainernotfound'] = 'Slideshow-Container nicht gefunden.';
 $string['eventslidecreated'] = 'Folie erstellt';
 $string['eventslidedeleted'] = 'Folie gelöscht';

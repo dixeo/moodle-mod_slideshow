@@ -34,6 +34,7 @@ $string['delete'] = 'Supprimer la diapositive';
 $string['deleteconfirm'] = 'Êtes-vous sûr de vouloir supprimer cette diapositive ?';
 $string['edit'] = 'Modifier la diapositive';
 $string['error_connection'] = 'La connexion au serveur a été perdue. Vérifiez votre réseau et réessayez.';
+$string['error_unexpected'] = 'Une erreur s\'est produite. Veuillez réessayer ou contacter votre administrateur.';
 $string['errorcontainernotfound'] = 'Conteneur du diaporama introuvable.';
 $string['eventslidecreated'] = 'Diapositive créée';
 $string['eventslidedeleted'] = 'Diapositive supprimée';
