@@ -330,6 +330,8 @@ final class quick_edit_test extends \advanced_testcase {
         require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
 
         [$slide, $context] = $this->create_slide('<p>Old</p>');
+        $courseid = (int) $context->get_course_context()->instanceid;
+        $this->getDataGenerator()->get_plugin_generator('local_dixeo')->enable_dixeo($courseid);
         $this->assertFalse(slideshow_quick_edit_uses_moodle_editor($context));
 
         $result = slideshow_save_quick_edit($slide, $context, (object) [
@@ -454,6 +456,8 @@ final class quick_edit_test extends \advanced_testcase {
         require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
 
         [$slide, $context] = $this->create_slide('<p>Body</p>');
+        $courseid = (int) $context->get_course_context()->instanceid;
+        $this->getDataGenerator()->get_plugin_generator('local_dixeo')->enable_dixeo($courseid);
         $cm = get_coursemodule_from_instance('slideshow', $slide->slideshow, 0, false, MUST_EXIST);
         $PAGE->set_url(new \moodle_url('/mod/slideshow/view.php', ['id' => $cm->id]));
         $rendered = \local_dixeo_editor\output\embedded_editor::render($cm, (int) $slide->id, $context);

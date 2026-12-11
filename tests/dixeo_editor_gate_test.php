@@ -44,6 +44,7 @@ final class dixeo_editor_gate_test extends \advanced_testcase {
         require_once($CFG->dirroot . '/mod/slideshow/locallib.php');
 
         $course = $this->getDataGenerator()->create_course();
+        $this->getDataGenerator()->get_plugin_generator('local_dixeo')->enable_dixeo((int) $course->id);
         $slideshow = $this->getDataGenerator()->create_module('slideshow', ['course' => $course->id]);
         $context = \context_module::instance($slideshow->cmid);
         $config = \local_dixeo\external\service_factory::get_settings_config();
